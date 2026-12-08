@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alisko Pullo Music World</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
+header{background:#102b4c;padding:22px;text-align:center}
+.artist{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #d5a93b}
+h1{color:#f3c65c;margin:12px 0 5px;font-size:25px}
+header p{color:#dce8f5}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#0b1e35}
+button,.btn{background:#173b62;color:white;border:1px solid #315d86;padding:10px 14px;border-radius:8px;text-decoration:none;cursor:pointer;display:inline-block}
+button:hover,.btn:hover{background:#bd8c2c;color:#071426}
+section{padding:20px;max-width:850px;margin:auto}
+h2{color:#f3c65c;border-bottom:1px solid #294867;padding-bottom:8px}
+.card{background:#10243c;padding:15px;border-radius:12px;margin:12px 0;border:1px solid #203c5b}
+.small{color:#b7c9dc;font-size:13px}
+.player{width:100%;height:180px;border:0;border-radius:10px;background:#000}
+.video-player{width:100%;height:230px;border:0;border-radius:10px;background:#000}
+.video-thumb{width:100%;border-radius:10px;display:block}
+.video-card h3,.song-card h3{color:#f3c65c;font-size:16px}
+.video-card button{margin-top:12px}
+.album{margin:5px}
+footer{text-align:center;background:#102b4c;padding:20px;margin-top:25px}
+footer img{width:60px;height:60px;object-fit:contain;margin-top:10px}
+.social-icons{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;text-align:center;padding:20px 5px}
+.social-item{display:flex;flex-direction:column;align-items:center;gap:9px;color:white;text-decoration:none;font-size:13px;font-weight:bold;min-width:75px;transition:transform .2s}
+.social-item img{width:60px;height:60px;object-fit:contain;border-radius:14px;background:white;padding:7px}
+.social-item:hover{transform:scale(1.08)}
+</style>
+</head>
+
+<body>
+
+<header>
+<img class="artist" src="alisko.jpg" alt="Alisko Pullo">
+<h1>ALISKO PULLO MUSIC WORLD</h1>
+<p>Your music. Your culture. Your heritage.</p>
+<button onclick="setLang('en')">English</button>
+<button onclick="setLang('fr')">Français</button>
+</header>
+
+<nav>
+<a class="btn" href="#home">Home</a>
+<a class="btn" href="#youtubeSongs">YouTube</a>
+<a class="btn" href="#audiomackSongs">Audiomack</a>
+<a class="btn" href="#albums">Albums</a>
+<a class="btn" href="#about">Biography</a>
+<a class="btn" href="#connect">Connect</a>
+</nav>
+
+<section id="home">
+<h2 id="welcome">Welcome to Alisko Pullo Music World</h2>
+<div class="card">
+Discover the music, albums, videos and cultural heritage of Alisko Pullo, the Malian Fulani artist.
+</div>
+</section>
+
+<!-- YOUTUBE VIDEOS -->
+
+<section id="youtubeSongs">
+<h2 id="youtubeTitle">YouTube Music & Videos</h2>
+<p class="small">Latest public videos from Alisko Pullo's official channel.</p>
+<div id="videoList">
+<div class="card">Loading Alisko Pullo videos...</div>
+</div>
+<a class="btn" href="https://youtube.com/@alisko-pullo" target="_blank">Visit Official YouTube Channel</a>
+</section>
+
+<!-- AUDIOMACK SONGS -->
+
+<section id="audiomackSongs">
+<h2 id="songTitle">Audiomack Songs</h2>
+<p class="small">Listen to Alisko Pullo's songs directly below.</p>
+
+<div id="songList">
+
+<div class="card song-card">
+<h3>Oumar Diallo</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-oumar-diallo-audio-visuel"
+allow="autoplay" title="Oumar Diallo"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>Aba Diakite</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/20-alisko-aba-diakite-prod-chez-lil-visko"
+allow="autoplay" title="Aba Diakite"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>Ambiance</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-ambiance-son-officiel-lalbum-yimbe-hande"
+allow="autoplay" title="Ambiance"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>On Yiyan</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/on-yiyan"
+allow="autoplay" title="On Yiyan"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>Dédicace à Alhadji Hamid Baba</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-dedicace-a-alhadji-hamid-baba-audio-visuel"
+allow="autoplay" title="Dedicace"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>Fati Yaw Nedo</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/fati-yaw-nedo"
+allow="autoplay" title="Fati Yaw Nedo"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>One Alisko Mon BB</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/one-alisko-mon-bb-pord-by-feu-on-the-track-sonofficiel"
+allow="autoplay" title="One Alisko Mon BB"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>Min Niwordoumi</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-min-niwordoumi-audio-visuel"
+allow="autoplay" title="Min Niwordoumi"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>Hambodedjo</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/hambodedjo"
+allow="autoplay" title="Hambodedjo"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>Money</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-money-son-officiel-2023"
+allow="autoplay" title="Money"></iframe>
+</div>
+
+<div class="card song-card">
+<h3>Haasidi</h3>
+<iframe class="player" loading="lazy"
+src="https://audiomack.com/embed/song/Aliskopoullo/haasidi"
+allow="autoplay" title="Haasidi"></iframe>
+</div>
+
+</div>
+
+<a class="btn" href="https://audiomack.com/Aliskopoullo" target="_blank">More Songs on Audiomack</a>
+</section>
+
+<!-- ALBUMS -->
+
+<section id="albums">
+<h2 id="albumTitle">Albums</h2>
+<div class="card">
+<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/succes?share-user-id=61587056" target="_blank">Succès</a>
+<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/golle-mboury-haala?share-user-id=61587056" target="_blank">Golle Mboury Haala</a>
+<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/yimbe-hande?share-user-id=61587056" target="_blank">Yimbe Hande</a>
+<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/dounia-1?share-user-id=61587056" target="_blank">Dounia 1</a>
+</div>
+<p class="small">Listen to the complete albums on Audiomack.</p>
+</section>
+
+<!-- BIOGRAPHY -->
+
+<section id="about">
+<h2 id="aboutTitle">About Alisko Pullo</h2>
+<div class="card" id="bio">
+Alisko Pullo, whose real name is Ali Wane, is a Malian Fulani artist. Through his music, he celebrates Fulani culture, identity and heritage, sharing his talent with audiences beyond borders.
+</div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+
+<section id="connect">
+<h2 id="connectTitle">Connect With Alisko</h2>
+
+<div class="card">
+<h3>Alisko Pullo</h3>
+<div class="social-icons">
+
+<a class="social-item" href="https://youtube.com/@alisko-pullo" target="_blank">
+<img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube">
+<span>YouTube</span>
+</a>
+
+<a class="social-item" href="https://www.tiktok.com/@aliskopullo0" target="_blank">
+<img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok">
+<span>TikTok</span>
+</a>
+
+<a class="social-item" href="https://audiomack.com/Aliskopoullo" target="_blank">
+<img src="https://www.google.com/s2/favicons?domain=audiomack.com&sz=128" alt="Audiomack">
+<span>Audiomack</span>
+</a>
+
+</div>
+</div>
+
+<div class="card">
+<h3>International Fulbe Promotion</h3>
+<div class="social-icons">
+
+<a class="social-item" href="https://www.tiktok.com/@fulbe_promotion" target="_blank">
+<img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok">
+<span>IFP TikTok</span>
+</a>
+
+<div class="social-item">
+<img src="ifp-logo.png" alt="International Fulbe Promotion">
+<span>IFP Logo</span>
+</div>
+
+</div>
+</div>
+
+<button onclick="shareApp()">Share This App</button>
+</section>
+
+<footer>
+<p>Powered by International Fulbe Promotion</p>
+<img src="ifp-logo.png" alt="IFP Logo">
+<p class="small">© Alisko Pullo Music World</p>
+</footer>
+
+<script>
+
+// LOAD MULTIPLE YOUTUBE VIDEOS
+
+async function loadVideos(){
+
+const box=document.getElementById("videoList");
+
+box.innerHTML="<div class='card'>Loading videos...</div>";
+
+const channel="UCA91Z8WMY8tBeW9NKdNarHg";
+
+const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+channel;
+
+const service="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
+
+try{
+
+const response=await fetch(service);
+
+if(!response.ok) throw new Error("Feed service unavailable");
+
+const data=await response.json();
+
+if(!data.items || data.items.length===0){
+throw new Error("No public videos found");
+}
+
+box.innerHTML="";
+
+data.items.slice(0,20).forEach(item=>{
+
+let videoId="";
+
+const match=item.guid.match(/(?:video:|v=)([A-Za-z0-9_-]{11})/);
+
+if(match){
+videoId=match[1];
+}
+
+if(!videoId && item.link){
+const linkMatch=item.link.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+if(linkMatch) videoId=linkMatch[1];
+}
+
+if(!videoId) return;
+
+const card=document.createElement("div");
+card.className="card video-card";
+
+const title=document.createElement("h3");
+title.textContent=item.title;
+
+const thumbnail=document.createElement("img");
+thumbnail.className="video-thumb";
+thumbnail.src="https://i.ytimg.com/vi/"+videoId+"/hqdefault.jpg";
+thumbnail.alt=item.title;
+thumbnail.loading="lazy";
+
+const play=document.createElement("button");
+play.textContent="▶ Play Video";
+
+const player=document.createElement("iframe");
+player.className="video-player";
+player.style.display="none";
+player.allowFullscreen=true;
+player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+player.title=item.title;
+
+play.onclick=function(){
+
+player.src="https://www.youtube-nocookie.com/embed/"+videoId+"?autoplay=1";
+player.style.display="block";
+thumbnail.style.display="none";
+play.style.display="none";
+
+};
+
+card.appendChild(title);
+card.appendChild(thumbnail);
+card.appendChild(play);
+card.appendChild(player);
+
+box.appendChild(card);
+
+});
+
+if(box.innerHTML===""){
+throw new Error("No playable videos found");
+}
+
+}catch(error){
+
+box.innerHTML=
+"<div class='card'>"+
+"<p>Videos could not load right now.</p>"+
+"<p class='small'>Please check your internet connection or visit Alisko's official YouTube channel.</p>"+
+"</div>";
+
+}
+
+}
+
+// LANGUAGE SWITCH
+
+function setLang(lang){
+
+const fr=lang==="fr";
+
+document.getElementById("welcome").textContent=fr?
+"Bienvenue dans Alisko Pullo Music World":
+"Welcome to Alisko Pullo Music World";
+
+document.getElementById("youtubeTitle").textContent=fr?
+"Musique et vidéos YouTube":
+"YouTube Music & Videos";
+
+document.getElementById("songTitle").textContent=fr?
+"Chansons Audiomack":
+"Audiomack Songs";
+
+document.getElementById("albumTitle").textContent="Albums";
+
+document.getElementById("aboutTitle").textContent=fr?
+"Biographie":"About Alisko Pullo";
+
+document.getElementById("connectTitle").textContent=fr?
+"Réseaux sociaux":"Connect With Alisko";
+
+document.getElementById("bio").textContent=fr?
+"Alisko Pullo, de son vrai nom Ali Wane, est un artiste peul du Mali. À travers sa musique, il célèbre la culture, l'identité et le patrimoine peuls et partage son talent au-delà des frontières.":
+"Alisko Pullo, whose real name is Ali Wane, is a Malian Fulani artist. Through his music, he celebrates Fulani culture, identity and heritage, sharing his talent with audiences beyond borders.";
+
+}
+
+// SHARE APP
+
+function shareApp(){
+
+if(navigator.share){
+
+navigator.share({
+title:"Alisko Pullo Music World",
+text:"Discover Alisko Pullo's music and videos."
+}).catch(()=>{});
+
+}else{
+
+alert("Share this app using its link after publishing it online.");
+
+}
+
+}
+
+// START
+
+loadVideos();
+
+</script>
+
+</body>
+</html>
