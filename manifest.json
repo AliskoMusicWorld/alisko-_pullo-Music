@@ -11,14 +11,14 @@
   "theme_color": "#102b4c",
   "icons": [
     {
-      "src": "alisko-app-icon.png",
+      "src": "alisko-app-icon-192.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
     {
       "src": "alisko-app-icon.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ]
 }
