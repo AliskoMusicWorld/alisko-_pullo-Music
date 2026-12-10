@@ -7,7 +7,104 @@
 <title>Alisko Pullo Music World</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#102b4c">
-<style>
+
+/* PREMIUM ALISKO PULLO DESIGN */
+
+:root {
+  --gold: #e7bd65;
+  --navy: #071426;
+  --panel: #102b4c;
+  --light: #eaf1fa;
+}
+
+body {
+  background: linear-gradient(160deg, #071426, #102b4c, #071426);
+  color: var(--light);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #102b4c, #06101f);
+  border-bottom: 2px solid var(--gold);
+  padding: 30px 16px;
+}
+
+h1, h2 {
+  color: var(--gold);
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #b38b43;
+}
+
+.artist {
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 22px #e7bd6540;
+}
+
+nav {
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px;
+}
+
+button, .btn {
+  background: linear-gradient(135deg, #b58a42, #e7bd65);
+  color: #071426;
+  border: 1px solid #f4d58e;
+  border-radius: 25px;
+  padding: 11px 18px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+button:hover, .btn:hover {
+  background: #fff0c5;
+  transform: translateY(-2px);
+}
+
+section {
+  padding: 26px 16px;
+}
+
+.card {
+  background: linear-gradient(145deg, #142f50, #0b1c32);
+  border: 1px solid #b58a4255;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 14px 0;
+  box-shadow: 0 8px 22px #00000035;
+}
+
+footer {
+  border-top: 1px solid var(--gold);
+  padding: 25px 15px;
+  text-align: center;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  nav {
+    justify-content: center;
+  }
+
+  .player {
+    height: 200px;
+  }
+
+  .video-player {
+    height: 220px;
+  }
+}
+  
+  <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
 header{background:#102b4c;padding:22px;text-align:center}
