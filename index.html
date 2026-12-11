@@ -7,6 +7,7 @@
 <title>Alisko Pullo Music World</title>
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#102b4c">
+<meta name="google-site-verification" content="jjPIX-jvxTmyxO-fh4rmGWyNxk5bXW7R5JfNSdsPW3I" />
 
 <style>
 *{box-sizing:border-box}
@@ -53,6 +54,7 @@ h2{
  color:#f3c65c;border-bottom:1px solid #80652f;
  padding-bottom:9px
 }
+h3{color:#f3c65c}
 .card{
  background:linear-gradient(145deg,#102b46,#0c1d32);
  padding:16px;border-radius:14px;margin:14px 0;
@@ -76,8 +78,6 @@ h2{
  margin:15px 0
 }
 .video-controls button{min-width:75px}
-
-/* Keep the separate YouTube player visible while browsing videos */
 .youtube-player-card{
  position:sticky;
  top:8px;
@@ -86,7 +86,6 @@ h2{
  border:1px solid #d5a93b;
  box-shadow:0 8px 24px #0009
 }
-
 .album{margin:5px}
 footer{
  text-align:center;background:#102b4c;
@@ -110,9 +109,13 @@ footer img{width:65px;height:65px;object-fit:contain;margin-top:10px}
 .song-actions{margin-top:12px}
 .song-actions a{margin:4px}
 #mainPlayer{display:none}
-
 #nowPlaying{color:#f3c65c;text-align:center}
-
+.video-section-title{
+ color:#f3c65c;
+ margin-top:28px;
+ padding-bottom:8px;
+ border-bottom:1px solid #80652f
+}
 @media(max-width:600px){
  .video-player,.player{height:210px}
  h1{font-size:22px}
@@ -150,11 +153,11 @@ Discover the music, albums, videos and cultural heritage of Alisko Pullo, the Ma
 </div>
 </section>
 
-<!-- YOUTUBE PLAYER -->
+<!-- YOUTUBE VIDEOS -->
 
 <section id="youtubeSongs">
 <h2 id="youtubeTitle">YouTube Music & Videos</h2>
-<p class="small">Latest public videos from Alisko Pullo's official channel.</p>
+<p class="small">Watch Alisko Pullo's videos directly in the app.</p>
 
 <div class="card youtube-player-card">
 <h3 id="nowPlaying">Select a video to start watching</h3>
@@ -176,9 +179,18 @@ title="Alisko Pullo YouTube Player"></iframe>
 <p class="small" id="videoCounter">No video selected</p>
 </div>
 
-<h3>Latest Videos</h3>
-<div id="videoList">
-<div class="card">Loading Alisko Pullo videos...</div>
+<h3 class="video-section-title">Automatic Latest Videos</h3>
+<p class="small">Latest public videos detected from Alisko Pullo's official YouTube channel.</p>
+
+<div id="automaticVideoList">
+<div class="card">Loading latest videos...</div>
+</div>
+
+<h3 class="video-section-title">Manually Added Videos</h3>
+<p class="small">More selected videos added to Alisko Pullo Music World.</p>
+
+<div id="manualVideoList">
+<div class="card">Loading manually added videos...</div>
 </div>
 
 <a class="btn gold-btn"
@@ -199,7 +211,6 @@ Visit Official Channel
 <section id="audiomackSongs">
 <h2 id="songTitle">Audiomack Songs</h2>
 <p class="small">Listen to Alisko Pullo's songs directly below.</p>
-
 <div id="songList"></div>
 
 <a class="btn gold-btn"
@@ -214,10 +225,10 @@ More Songs on Audiomack
 <section id="albums">
 <h2 id="albumTitle">Albums</h2>
 <div class="card">
-<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/succes?share-user-id=61587056" target="_blank">Succès</a>
-<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/golle-mboury-haala?share-user-id=61587056" target="_blank">Golle Mboury Haala</a>
-<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/yimbe-hande?share-user-id=61587056" target="_blank">Yimbe Hande</a>
-<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/dounia-1?share-user-id=61587056" target="_blank">Dounia 1</a>
+<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/succes?share-user-id=61587056" target="_blank" rel="noopener">Succès</a>
+<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/golle-mboury-haala?share-user-id=61587056" target="_blank" rel="noopener">Golle Mboury Haala</a>
+<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/yimbe-hande?share-user-id=61587056" target="_blank" rel="noopener">Yimbe Hande</a>
+<a class="btn album" href="https://audiomack.com/Aliskopoullo/album/dounia-1?share-user-id=61587056" target="_blank" rel="noopener">Dounia 1</a>
 </div>
 <p class="small">Listen to the complete albums on Audiomack.</p>
 </section>
@@ -240,17 +251,17 @@ Alisko Pullo, whose real name is Ali Wane, is a Malian Fulani artist. Through hi
 <h3>Alisko Pullo</h3>
 <div class="social-icons">
 
-<a class="social-item" href="https://youtube.com/@alisko-pullo" target="_blank">
+<a class="social-item" href="https://youtube.com/@alisko-pullo" target="_blank" rel="noopener">
 <img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube">
 <span>YouTube</span>
 </a>
 
-<a class="social-item" href="https://www.tiktok.com/@aliskopullo0" target="_blank">
+<a class="social-item" href="https://www.tiktok.com/@aliskopullo0" target="_blank" rel="noopener">
 <img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok">
 <span>TikTok</span>
 </a>
 
-<a class="social-item" href="https://audiomack.com/Aliskopoullo" target="_blank">
+<a class="social-item" href="https://audiomack.com/Aliskopoullo" target="_blank" rel="noopener">
 <img src="https://www.google.com/s2/favicons?domain=audiomack.com&sz=128" alt="Audiomack">
 <span>Audiomack</span>
 </a>
@@ -261,7 +272,7 @@ Alisko Pullo, whose real name is Ali Wane, is a Malian Fulani artist. Through hi
 <div class="card">
 <h3>International Fulbe Promotion</h3>
 <div class="social-icons">
-<a class="social-item" href="https://www.tiktok.com/@fulbe_promotion" target="_blank">
+<a class="social-item" href="https://www.tiktok.com/@fulbe_promotion" target="_blank" rel="noopener">
 <img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok">
 <span>IFP TikTok</span>
 </a>
@@ -335,15 +346,12 @@ box.appendChild(card);
 });
 }
 
-// YOUTUBE VIDEO COLLECTION AND CONTROLS
+// YOUTUBE VIDEO COLLECTION
 
 let videos=[];
-let currentVideo=0;
+let currentVideo=-1;
 
-const box=document.getElementById("videoList");
 const youtubePlayer=document.getElementById("youtubePlayer");
-
-// The 8 videos supplied manually
 
 const manualVideos=[
 {id:"h0dHNrwd2fU",title:"Alisko Pullo – Video 1"},
@@ -356,11 +364,8 @@ const manualVideos=[
 {id:"LX9Y9Ko9yXw",title:"Alisko Pullo – Video 8"}
 ];
 
-function selectVideo(index){
-if(!videos.length)return;
-
-if(index<0)index=videos.length-1;
-if(index>=videos.length)index=0;
+function selectVideo(index,autoplay=true){
+if(index<0 || index>=videos.length)return;
 
 currentVideo=index;
 const video=videos[currentVideo];
@@ -372,45 +377,55 @@ document.getElementById("videoCounter").textContent=
 
 youtubePlayer.src=
 "https://www.youtube-nocookie.com/embed/"+video.id+
-"?autoplay=1&enablejsapi=1&playsinline=1&origin="+
+"?autoplay="+(autoplay?1:0)+
+"&enablejsapi=1&playsinline=1&origin="+
 encodeURIComponent(window.location.origin);
+
+document.getElementById("mainPlayer").scrollIntoView({
+behavior:"smooth",
+block:"nearest"
+});
 }
 
-function playVideo(){
-if(!videos.length){
+function playVideo(index=currentVideo){
+if(index<0 || !videos.length){
 alert("Please select a video first.");
 return;
 }
-if(!youtubePlayer.src){
-selectVideo(currentVideo);
+if(index!==currentVideo || !youtubePlayer.src){
+selectVideo(index,true);
 return;
 }
 youtubePlayer.contentWindow.postMessage(
 JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
 }
 
-function pauseVideo(){
-if(!youtubePlayer.src)return;
+function pauseVideo(index=currentVideo){
+if(index<0 || !videos.length)return;
+
+if(index!==currentVideo){
+selectVideo(index,false);
+return;
+}
+
 youtubePlayer.contentWindow.postMessage(
 JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");
 }
 
 function nextVideo(){
-if(videos.length)selectVideo(currentVideo+1);
+if(videos.length)selectVideo((currentVideo+1)%videos.length);
 }
 
 function previousVideo(){
-if(videos.length)selectVideo(currentVideo-1);
+if(videos.length)selectVideo((currentVideo-1+videos.length)%videos.length);
 }
 
-// Create an individual video card with its own controls
+// CREATE A VIDEO CARD WITH ITS OWN BUTTONS
 
-function addVideoCard(video){
-
+function addVideoCard(video,listElement){
 if(videos.some(item=>item.id===video.id))return;
 
 videos.push(video);
-
 const index=videos.length-1;
 
 const card=document.createElement("div");
@@ -430,14 +445,11 @@ const actions=document.createElement("div");
 const play=document.createElement("button");
 play.className="gold-btn";
 play.textContent="▶ Play Video";
-play.onclick=()=>selectVideo(index);
+play.onclick=()=>playVideo(videos.indexOf(video));
 
 const pause=document.createElement("button");
 pause.textContent="⏸ Pause";
-pause.onclick=()=>{
-if(currentVideo===index)pauseVideo();
-else selectVideo(index);
-};
+pause.onclick=()=>pauseVideo(videos.indexOf(video));
 
 actions.appendChild(play);
 actions.appendChild(pause);
@@ -446,31 +458,32 @@ card.appendChild(title);
 card.appendChild(thumbnail);
 card.appendChild(actions);
 
-box.appendChild(card);
+listElement.appendChild(card);
 }
+
+// LOAD AUTOMATIC VIDEOS FIRST, THEN MANUAL VIDEOS
 
 async function loadVideos(){
 
-box.innerHTML="<div class='card'>Loading videos...</div>";
+const automaticBox=document.getElementById("automaticVideoList");
+const manualBox=document.getElementById("manualVideoList");
+
 videos=[];
-box.innerHTML="";
-
-// Add the 8 manually supplied videos first
-
-manualVideos.forEach(video=>addVideoCard(video));
+automaticBox.innerHTML="<div class='card'>Loading latest videos...</div>";
+manualBox.innerHTML="";
 
 const channel="UCA91Z8WMY8tBeW9NKdNarHg";
 const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+channel;
 const service="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
 
 try{
-
 const response=await fetch(service);
 if(!response.ok)throw new Error("Feed unavailable");
 
 const data=await response.json();
 
 if(data.items && data.items.length){
+automaticBox.innerHTML="";
 
 data.items.slice(0,20).forEach(item=>{
 
@@ -489,39 +502,23 @@ if(!videoId)return;
 addVideoCard({
 id:videoId,
 title:item.title
-});
+},automaticBox);
 
 });
-
 }
-
-if(!videos.length)throw new Error("No videos found");
-
-document.getElementById("videoCounter").textContent=
-videos.length+" videos available";
 
 }catch(error){
+automaticBox.innerHTML=
+"<div class='card'><p>Automatic videos could not load right now.</p>"+
+"<p class='small'>Your manually added videos are still available below.</p></div>";
+}
 
-if(videos.length){
+// Always place manual videos underneath automatic videos
+manualBox.innerHTML="";
+manualVideos.forEach(video=>addVideoCard(video,manualBox));
 
 document.getElementById("videoCounter").textContent=
 videos.length+" videos available";
-
-const message=document.createElement("p");
-message.className="small";
-message.textContent="Some latest videos could not load. Your manually added videos are still available.";
-box.appendChild(message);
-
-}else{
-
-box.innerHTML=
-"<div class='card'><p>Videos could not load right now.</p>"+
-"<p class='small'>Please check your internet connection or visit the official YouTube channel.</p></div>";
-
-}
-
-}
-
 }
 
 // LANGUAGE SWITCH
@@ -582,5 +579,4 @@ navigator.serviceWorker.register("./service-worker.js");
 </script>
 
 </body>
- </html>
- 
+</html>
