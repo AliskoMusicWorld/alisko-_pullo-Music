@@ -76,6 +76,17 @@ h2{
  margin:15px 0
 }
 .video-controls button{min-width:75px}
+
+/* Keep the separate YouTube player visible while browsing videos */
+.youtube-player-card{
+ position:sticky;
+ top:8px;
+ z-index:8;
+ background:linear-gradient(145deg,#102b46,#0c1d32);
+ border:1px solid #d5a93b;
+ box-shadow:0 8px 24px #0009
+}
+
 .album{margin:5px}
 footer{
  text-align:center;background:#102b4c;
@@ -99,11 +110,16 @@ footer img{width:65px;height:65px;object-fit:contain;margin-top:10px}
 .song-actions{margin-top:12px}
 .song-actions a{margin:4px}
 #mainPlayer{display:none}
+
 #nowPlaying{color:#f3c65c;text-align:center}
+
 @media(max-width:600px){
  .video-player,.player{height:210px}
  h1{font-size:22px}
  nav{position:relative}
+ .youtube-player-card{top:5px}
+ .video-controls{gap:6px}
+ .video-controls button{padding:9px 11px;min-width:65px}
 }
 </style>
 </head>
@@ -140,13 +156,13 @@ Discover the music, albums, videos and cultural heritage of Alisko Pullo, the Ma
 <h2 id="youtubeTitle">YouTube Music & Videos</h2>
 <p class="small">Latest public videos from Alisko Pullo's official channel.</p>
 
-<div class="card">
+<div class="card youtube-player-card">
 <h3 id="nowPlaying">Select a video to start watching</h3>
 
 <div id="mainPlayer">
 <iframe id="youtubePlayer"
 class="video-player"
-allow="autoplay; encrypted-media; picture-in-picture"
+allow="autoplay; encrypted-media; picture-in-picture; web-share"
 allowfullscreen
 title="Alisko Pullo YouTube Player"></iframe>
 </div>
@@ -167,13 +183,13 @@ title="Alisko Pullo YouTube Player"></iframe>
 
 <a class="btn gold-btn"
 href="https://www.youtube.com/@alisko-pullo/videos"
-target="_blank">
+target="_blank" rel="noopener">
 See More Videos
 </a>
 
 <a class="btn"
 href="https://youtube.com/@alisko-pullo"
-target="_blank">
+target="_blank" rel="noopener">
 Visit Official Channel
 </a>
 </section>
@@ -188,7 +204,7 @@ Visit Official Channel
 
 <a class="btn gold-btn"
 href="https://audiomack.com/Aliskopoullo"
-target="_blank">
+target="_blank" rel="noopener">
 More Songs on Audiomack
 </a>
 </section>
@@ -327,6 +343,19 @@ let currentVideo=0;
 const box=document.getElementById("videoList");
 const youtubePlayer=document.getElementById("youtubePlayer");
 
+// The 8 videos supplied manually
+
+const manualVideos=[
+{id:"h0dHNrwd2fU",title:"Alisko Pullo – Video 1"},
+{id:"S6rVVfGzThM",title:"Alisko Pullo – Video 2"},
+{id:"2YV_jWaTWBY",title:"Alisko Pullo – Video 3"},
+{id:"Ez0ri2A33mg",title:"Alisko Pullo – Video 4"},
+{id:"irlZjQzJYqQ",title:"Alisko Pullo – Video 5"},
+{id:"hLFufG9Q_kA",title:"Alisko Pullo – Video 6"},
+{id:"qpqvOE3wxaI",title:"Alisko Pullo – Video 7"},
+{id:"LX9Y9Ko9yXw",title:"Alisko Pullo – Video 8"}
+];
+
 function selectVideo(index){
 if(!videos.length)return;
 
@@ -343,7 +372,8 @@ document.getElementById("videoCounter").textContent=
 
 youtubePlayer.src=
 "https://www.youtube-nocookie.com/embed/"+video.id+
-"?autoplay=1&enablejsapi=1&playsinline=1";
+"?autoplay=1&enablejsapi=1&playsinline=1&origin="+
+encodeURIComponent(window.location.origin);
 }
 
 function playVideo(){
@@ -360,6 +390,7 @@ JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
 }
 
 function pauseVideo(){
+if(!youtubePlayer.src)return;
 youtubePlayer.contentWindow.postMessage(
 JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");
 }
@@ -372,24 +403,74 @@ function previousVideo(){
 if(videos.length)selectVideo(currentVideo-1);
 }
 
+// Create an individual video card with its own controls
+
+function addVideoCard(video){
+
+if(videos.some(item=>item.id===video.id))return;
+
+videos.push(video);
+
+const index=videos.length-1;
+
+const card=document.createElement("div");
+card.className="card video-card";
+
+const title=document.createElement("h3");
+title.textContent=video.title;
+
+const thumbnail=document.createElement("img");
+thumbnail.className="video-thumb";
+thumbnail.src="https://i.ytimg.com/vi/"+video.id+"/hqdefault.jpg";
+thumbnail.alt=video.title;
+thumbnail.loading="lazy";
+
+const actions=document.createElement("div");
+
+const play=document.createElement("button");
+play.className="gold-btn";
+play.textContent="▶ Play Video";
+play.onclick=()=>selectVideo(index);
+
+const pause=document.createElement("button");
+pause.textContent="⏸ Pause";
+pause.onclick=()=>{
+if(currentVideo===index)pauseVideo();
+else selectVideo(index);
+};
+
+actions.appendChild(play);
+actions.appendChild(pause);
+
+card.appendChild(title);
+card.appendChild(thumbnail);
+card.appendChild(actions);
+
+box.appendChild(card);
+}
+
 async function loadVideos(){
 
 box.innerHTML="<div class='card'>Loading videos...</div>";
+videos=[];
+box.innerHTML="";
+
+// Add the 8 manually supplied videos first
+
+manualVideos.forEach(video=>addVideoCard(video));
 
 const channel="UCA91Z8WMY8tBeW9NKdNarHg";
 const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+channel;
 const service="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
 
 try{
+
 const response=await fetch(service);
 if(!response.ok)throw new Error("Feed unavailable");
 
 const data=await response.json();
-if(!data.items || !data.items.length)
-throw new Error("No videos found");
 
-videos=[];
-box.innerHTML="";
+if(data.items && data.items.length){
 
 data.items.slice(0,20).forEach(item=>{
 
@@ -405,43 +486,42 @@ if(linkMatch)videoId=linkMatch[1];
 
 if(!videoId)return;
 
-const video={id:videoId,title:item.title};
-videos.push(video);
-
-const card=document.createElement("div");
-card.className="card video-card";
-
-const title=document.createElement("h3");
-title.textContent=item.title;
-
-const thumbnail=document.createElement("img");
-thumbnail.className="video-thumb";
-thumbnail.src="https://i.ytimg.com/vi/"+videoId+"/hqdefault.jpg";
-thumbnail.alt=item.title;
-thumbnail.loading="lazy";
-
-const play=document.createElement("button");
-play.className="gold-btn";
-play.textContent="▶ Play Video";
-play.onclick=()=>selectVideo(videos.indexOf(video));
-
-card.appendChild(title);
-card.appendChild(thumbnail);
-card.appendChild(play);
-box.appendChild(card);
+addVideoCard({
+id:videoId,
+title:item.title
+});
 
 });
 
-if(!videos.length)throw new Error("No playable videos");
+}
+
+if(!videos.length)throw new Error("No videos found");
 
 document.getElementById("videoCounter").textContent=
 videos.length+" videos available";
 
 }catch(error){
+
+if(videos.length){
+
+document.getElementById("videoCounter").textContent=
+videos.length+" videos available";
+
+const message=document.createElement("p");
+message.className="small";
+message.textContent="Some latest videos could not load. Your manually added videos are still available.";
+box.appendChild(message);
+
+}else{
+
 box.innerHTML=
 "<div class='card'><p>Videos could not load right now.</p>"+
 "<p class='small'>Please check your internet connection or visit the official YouTube channel.</p></div>";
+
 }
+
+}
+
 }
 
 // LANGUAGE SWITCH
@@ -502,5 +582,5 @@ navigator.serviceWorker.register("./service-worker.js");
 </script>
 
 </body>
-  </html>
-  
+ </html>
+ 
