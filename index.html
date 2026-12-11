@@ -8,32 +8,103 @@
 <link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#102b4c">
 
-  <style>
+<style>
 *{box-sizing:border-box}
-body{margin:0;background:#071426;color:white;font-family:Arial,sans-serif}
-header{background:#102b4c;padding:22px;text-align:center}
-.artist{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #d5a93b}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#071426;color:#fff;
+ font-family:Arial,sans-serif;line-height:1.6
+}
+header{
+ background:linear-gradient(145deg,#102b4c,#071426);
+ padding:28px 15px;text-align:center;
+ border-bottom:2px solid #d5a93b
+}
+.artist{
+ width:125px;height:125px;border-radius:50%;
+ object-fit:cover;border:3px solid #e7bd65;
+ box-shadow:0 0 22px #e7bd6555
+}
 h1{color:#f3c65c;margin:12px 0 5px;font-size:25px}
 header p{color:#dce8f5}
-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;background:#0b1e35}
-button,.btn{background:#173b62;color:white;border:1px solid #315d86;padding:10px 14px;border-radius:8px;text-decoration:none;cursor:pointer;display:inline-block}
-button:hover,.btn:hover{background:#bd8c2c;color:#071426}
-section{padding:20px;max-width:850px;margin:auto}
-h2{color:#f3c65c;border-bottom:1px solid #294867;padding-bottom:8px}
-.card{background:#10243c;padding:15px;border-radius:12px;margin:12px 0;border:1px solid #203c5b}
+nav{
+ display:flex;justify-content:center;gap:8px;
+ flex-wrap:wrap;padding:14px;background:#0b1e35;
+ position:sticky;top:0;z-index:10
+}
+button,.btn{
+ background:linear-gradient(135deg,#173b62,#24527c);
+ color:white;border:1px solid #527397;
+ padding:10px 15px;border-radius:9px;
+ text-decoration:none;cursor:pointer;
+ display:inline-block;font-weight:bold;
+ transition:.2s
+}
+button:hover,.btn:hover{
+ background:#e7bd65;color:#071426;
+ transform:translateY(-2px)
+}
+.gold-btn{
+ background:linear-gradient(135deg,#b58a42,#f3c65c);
+ color:#071426;border:1px solid #ffe09a
+}
+section{padding:22px 16px;max-width:900px;margin:auto}
+h2{
+ color:#f3c65c;border-bottom:1px solid #80652f;
+ padding-bottom:9px
+}
+.card{
+ background:linear-gradient(145deg,#102b46,#0c1d32);
+ padding:16px;border-radius:14px;margin:14px 0;
+ border:1px solid #294867;
+ box-shadow:0 7px 18px #0003
+}
 .small{color:#b7c9dc;font-size:13px}
-.player{width:100%;height:180px;border:0;border-radius:10px;background:#000}
-.video-player{width:100%;height:230px;border:0;border-radius:10px;background:#000}
-.video-thumb{width:100%;border-radius:10px;display:block}
+.player,.video-player{
+ width:100%;height:220px;border:0;
+ border-radius:11px;background:#000
+}
+.video-thumb{
+ width:100%;border-radius:10px;display:block;
+ object-fit:cover
+}
 .video-card h3,.song-card h3{color:#f3c65c;font-size:16px}
-.video-card button{margin-top:12px}
+.video-card button{margin:8px 5px 0 0}
+.video-controls{
+ display:flex;justify-content:center;
+ align-items:center;gap:10px;flex-wrap:wrap;
+ margin:15px 0
+}
+.video-controls button{min-width:75px}
 .album{margin:5px}
-footer{text-align:center;background:#102b4c;padding:20px;margin-top:25px}
-footer img{width:60px;height:60px;object-fit:contain;margin-top:10px}
-.social-icons{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;text-align:center;padding:20px 5px}
-.social-item{display:flex;flex-direction:column;align-items:center;gap:9px;color:white;text-decoration:none;font-size:13px;font-weight:bold;min-width:75px;transition:transform .2s}
-.social-item img{width:60px;height:60px;object-fit:contain;border-radius:14px;background:white;padding:7px}
-.social-item:hover{transform:scale(1.08)}
+footer{
+ text-align:center;background:#102b4c;
+ padding:22px;margin-top:25px;
+ border-top:1px solid #d5a93b
+}
+footer img{width:65px;height:65px;object-fit:contain;margin-top:10px}
+.social-icons{
+ display:flex;justify-content:center;gap:25px;
+ flex-wrap:wrap;text-align:center;padding:20px 5px
+}
+.social-item{
+ display:flex;flex-direction:column;align-items:center;
+ gap:9px;color:white;text-decoration:none;
+ font-size:13px;font-weight:bold;min-width:75px
+}
+.social-item img{
+ width:60px;height:60px;object-fit:contain;
+ border-radius:14px;background:white;padding:7px
+}
+.song-actions{margin-top:12px}
+.song-actions a{margin:4px}
+#mainPlayer{display:none}
+#nowPlaying{color:#f3c65c;text-align:center}
+@media(max-width:600px){
+ .video-player,.player{height:210px}
+ h1{font-size:22px}
+ nav{position:relative}
+}
 </style>
 </head>
 
@@ -63,15 +134,48 @@ Discover the music, albums, videos and cultural heritage of Alisko Pullo, the Ma
 </div>
 </section>
 
-<!-- YOUTUBE VIDEOS -->
+<!-- YOUTUBE PLAYER -->
 
 <section id="youtubeSongs">
 <h2 id="youtubeTitle">YouTube Music & Videos</h2>
 <p class="small">Latest public videos from Alisko Pullo's official channel.</p>
+
+<div class="card">
+<h3 id="nowPlaying">Select a video to start watching</h3>
+
+<div id="mainPlayer">
+<iframe id="youtubePlayer"
+class="video-player"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen
+title="Alisko Pullo YouTube Player"></iframe>
+</div>
+
+<div class="video-controls">
+<button onclick="previousVideo()">⏮ Back</button>
+<button class="gold-btn" onclick="playVideo()">▶ Play</button>
+<button onclick="pauseVideo()">⏸ Pause</button>
+<button onclick="nextVideo()">Next ⏭</button>
+</div>
+<p class="small" id="videoCounter">No video selected</p>
+</div>
+
+<h3>Latest Videos</h3>
 <div id="videoList">
 <div class="card">Loading Alisko Pullo videos...</div>
 </div>
-<a class="btn" href="https://youtube.com/@alisko-pullo" target="_blank">Visit Official YouTube Channel</a>
+
+<a class="btn gold-btn"
+href="https://www.youtube.com/@alisko-pullo/videos"
+target="_blank">
+See More Videos
+</a>
+
+<a class="btn"
+href="https://youtube.com/@alisko-pullo"
+target="_blank">
+Visit Official Channel
+</a>
 </section>
 
 <!-- AUDIOMACK SONGS -->
@@ -80,88 +184,13 @@ Discover the music, albums, videos and cultural heritage of Alisko Pullo, the Ma
 <h2 id="songTitle">Audiomack Songs</h2>
 <p class="small">Listen to Alisko Pullo's songs directly below.</p>
 
-<div id="songList">
+<div id="songList"></div>
 
-<div class="card song-card">
-<h3>Oumar Diallo</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-oumar-diallo-audio-visuel"
-allow="autoplay" title="Oumar Diallo"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>Aba Diakite</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/20-alisko-aba-diakite-prod-chez-lil-visko"
-allow="autoplay" title="Aba Diakite"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>Ambiance</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-ambiance-son-officiel-lalbum-yimbe-hande"
-allow="autoplay" title="Ambiance"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>On Yiyan</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/on-yiyan"
-allow="autoplay" title="On Yiyan"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>Dédicace à Alhadji Hamid Baba</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-dedicace-a-alhadji-hamid-baba-audio-visuel"
-allow="autoplay" title="Dedicace"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>Fati Yaw Nedo</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/fati-yaw-nedo"
-allow="autoplay" title="Fati Yaw Nedo"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>One Alisko Mon BB</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/one-alisko-mon-bb-pord-by-feu-on-the-track-sonofficiel"
-allow="autoplay" title="One Alisko Mon BB"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>Min Niwordoumi</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-min-niwordoumi-audio-visuel"
-allow="autoplay" title="Min Niwordoumi"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>Hambodedjo</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/hambodedjo"
-allow="autoplay" title="Hambodedjo"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>Money</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/alisko-pullo-money-son-officiel-2023"
-allow="autoplay" title="Money"></iframe>
-</div>
-
-<div class="card song-card">
-<h3>Haasidi</h3>
-<iframe class="player" loading="lazy"
-src="https://audiomack.com/embed/song/Aliskopoullo/haasidi"
-allow="autoplay" title="Haasidi"></iframe>
-</div>
-
-</div>
-
-<a class="btn" href="https://audiomack.com/Aliskopoullo" target="_blank">More Songs on Audiomack</a>
+<a class="btn gold-btn"
+href="https://audiomack.com/Aliskopoullo"
+target="_blank">
+More Songs on Audiomack
+</a>
 </section>
 
 <!-- ALBUMS -->
@@ -216,17 +245,14 @@ Alisko Pullo, whose real name is Ali Wane, is a Malian Fulani artist. Through hi
 <div class="card">
 <h3>International Fulbe Promotion</h3>
 <div class="social-icons">
-
 <a class="social-item" href="https://www.tiktok.com/@fulbe_promotion" target="_blank">
 <img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok">
 <span>IFP TikTok</span>
 </a>
-
 <div class="social-item">
 <img src="ifp-logo.png" alt="International Fulbe Promotion">
 <span>IFP Logo</span>
 </div>
-
 </div>
 </div>
 
@@ -241,50 +267,146 @@ Alisko Pullo, whose real name is Ali Wane, is a Malian Fulani artist. Through hi
 
 <script>
 
-// LOAD MULTIPLE YOUTUBE VIDEOS
+// AUDIOMACK SONG COLLECTION
 
-async function loadVideos(){
+const songs=[
+["Oumar Diallo","alisko-pullo-oumar-diallo-audio-visuel"],
+["Aba Diakite","20-alisko-aba-diakite-prod-chez-lil-visko"],
+["Ambiance","alisko-pullo-ambiance-son-officiel-lalbum-yimbe-hande"],
+["On Yiyan","on-yiyan"],
+["Dédicace à Alhadji Hamid Baba","alisko-pullo-dedicace-a-alhadji-hamid-baba-audio-visuel"],
+["Fati Yaw Nedo","fati-yaw-nedo"],
+["One Alisko Mon BB","one-alisko-mon-bb-pord-by-feu-on-the-track-sonofficiel"],
+["Min Niwordoumi","alisko-pullo-min-niwordoumi-audio-visuel"],
+["Hambodedjo","hambodedjo"],
+["Money","alisko-pullo-money-son-officiel-2023"],
+["Haasidi","haasidi"]
+];
+
+function loadSongs(){
+const box=document.getElementById("songList");
+box.innerHTML="";
+
+songs.forEach(song=>{
+const card=document.createElement("div");
+card.className="card song-card";
+
+const title=document.createElement("h3");
+title.textContent=song[0];
+
+const frame=document.createElement("iframe");
+frame.className="player";
+frame.loading="lazy";
+frame.src="https://audiomack.com/embed/song/Aliskopoullo/"+song[1];
+frame.allow="autoplay";
+frame.title=song[0];
+
+const actions=document.createElement("div");
+actions.className="song-actions";
+
+const link=document.createElement("a");
+link.className="btn gold-btn";
+link.textContent="♫ Listen on Audiomack";
+link.href="https://audiomack.com/Aliskopoullo/song/"+song[1];
+link.target="_blank";
+link.rel="noopener";
+
+actions.appendChild(link);
+card.appendChild(title);
+card.appendChild(frame);
+card.appendChild(actions);
+box.appendChild(card);
+});
+}
+
+// YOUTUBE VIDEO COLLECTION AND CONTROLS
+
+let videos=[];
+let currentVideo=0;
 
 const box=document.getElementById("videoList");
+const youtubePlayer=document.getElementById("youtubePlayer");
+
+function selectVideo(index){
+if(!videos.length)return;
+
+if(index<0)index=videos.length-1;
+if(index>=videos.length)index=0;
+
+currentVideo=index;
+const video=videos[currentVideo];
+
+document.getElementById("mainPlayer").style.display="block";
+document.getElementById("nowPlaying").textContent=video.title;
+document.getElementById("videoCounter").textContent=
+"Video "+(currentVideo+1)+" of "+videos.length;
+
+youtubePlayer.src=
+"https://www.youtube-nocookie.com/embed/"+video.id+
+"?autoplay=1&enablejsapi=1&playsinline=1";
+}
+
+function playVideo(){
+if(!videos.length){
+alert("Please select a video first.");
+return;
+}
+if(!youtubePlayer.src){
+selectVideo(currentVideo);
+return;
+}
+youtubePlayer.contentWindow.postMessage(
+JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
+}
+
+function pauseVideo(){
+youtubePlayer.contentWindow.postMessage(
+JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");
+}
+
+function nextVideo(){
+if(videos.length)selectVideo(currentVideo+1);
+}
+
+function previousVideo(){
+if(videos.length)selectVideo(currentVideo-1);
+}
+
+async function loadVideos(){
 
 box.innerHTML="<div class='card'>Loading videos...</div>";
 
 const channel="UCA91Z8WMY8tBeW9NKdNarHg";
-
 const feed="https://www.youtube.com/feeds/videos.xml?channel_id="+channel;
-
 const service="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
 
 try{
-
 const response=await fetch(service);
-
-if(!response.ok) throw new Error("Feed service unavailable");
+if(!response.ok)throw new Error("Feed unavailable");
 
 const data=await response.json();
+if(!data.items || !data.items.length)
+throw new Error("No videos found");
 
-if(!data.items || data.items.length===0){
-throw new Error("No public videos found");
-}
-
+videos=[];
 box.innerHTML="";
 
 data.items.slice(0,20).forEach(item=>{
 
 let videoId="";
+const match=(item.guid||"").match(/(?:video:|v=)([A-Za-z0-9_-]{11})/);
 
-const match=item.guid.match(/(?:video:|v=)([A-Za-z0-9_-]{11})/);
-
-if(match){
-videoId=match[1];
-}
+if(match)videoId=match[1];
 
 if(!videoId && item.link){
 const linkMatch=item.link.match(/[?&]v=([A-Za-z0-9_-]{11})/);
-if(linkMatch) videoId=linkMatch[1];
+if(linkMatch)videoId=linkMatch[1];
 }
 
-if(!videoId) return;
+if(!videoId)return;
+
+const video={id:videoId,title:item.title};
+videos.push(video);
 
 const card=document.createElement("div");
 card.className="card video-card";
@@ -299,53 +421,32 @@ thumbnail.alt=item.title;
 thumbnail.loading="lazy";
 
 const play=document.createElement("button");
+play.className="gold-btn";
 play.textContent="▶ Play Video";
-
-const player=document.createElement("iframe");
-player.className="video-player";
-player.style.display="none";
-player.allowFullscreen=true;
-player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-player.title=item.title;
-
-play.onclick=function(){
-
-player.src="https://www.youtube-nocookie.com/embed/"+videoId+"?autoplay=1";
-player.style.display="block";
-thumbnail.style.display="none";
-play.style.display="none";
-
-};
+play.onclick=()=>selectVideo(videos.indexOf(video));
 
 card.appendChild(title);
 card.appendChild(thumbnail);
 card.appendChild(play);
-card.appendChild(player);
-
 box.appendChild(card);
 
 });
 
-if(box.innerHTML===""){
-throw new Error("No playable videos found");
-}
+if(!videos.length)throw new Error("No playable videos");
+
+document.getElementById("videoCounter").textContent=
+videos.length+" videos available";
 
 }catch(error){
-
 box.innerHTML=
-"<div class='card'>"+
-"<p>Videos could not load right now.</p>"+
-"<p class='small'>Please check your internet connection or visit Alisko's official YouTube channel.</p>"+
-"</div>";
-
+"<div class='card'><p>Videos could not load right now.</p>"+
+"<p class='small'>Please check your internet connection or visit the official YouTube channel.</p></div>";
 }
-
 }
 
 // LANGUAGE SWITCH
 
 function setLang(lang){
-
 const fr=lang==="fr";
 
 document.getElementById("welcome").textContent=fr?
@@ -357,8 +458,7 @@ document.getElementById("youtubeTitle").textContent=fr?
 "YouTube Music & Videos";
 
 document.getElementById("songTitle").textContent=fr?
-"Chansons Audiomack":
-"Audiomack Songs";
+"Chansons Audiomack":"Audiomack Songs";
 
 document.getElementById("albumTitle").textContent="Albums";
 
@@ -371,39 +471,36 @@ document.getElementById("connectTitle").textContent=fr?
 document.getElementById("bio").textContent=fr?
 "Alisko Pullo, de son vrai nom Ali Wane, est un artiste peul du Mali. À travers sa musique, il célèbre la culture, l'identité et le patrimoine peuls et partage son talent au-delà des frontières.":
 "Alisko Pullo, whose real name is Ali Wane, is a Malian Fulani artist. Through his music, he celebrates Fulani culture, identity and heritage, sharing his talent with audiences beyond borders.";
-
 }
 
 // SHARE APP
 
 function shareApp(){
-
 if(navigator.share){
-
 navigator.share({
 title:"Alisko Pullo Music World",
 text:"Discover Alisko Pullo's music and videos."
 }).catch(()=>{});
-
 }else{
-
 alert("Share this app using its link after publishing it online.");
-
+}
 }
 
-}
+// START APP
 
-// START
-
+loadSongs();
 loadVideos();
 
 </script>
+
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
-  });
+if("serviceWorker" in navigator){
+window.addEventListener("load",()=>{
+navigator.serviceWorker.register("./service-worker.js");
+});
 }
 </script>
+
 </body>
-</html>
+  </html>
+  
